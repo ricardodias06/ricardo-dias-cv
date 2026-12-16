@@ -73,6 +73,7 @@ function hero(cv) {
   return `<section class="hero" id="top">
   <div class="wrap hero-in">
     <div class="hero-text">
+      <img class="photo" src="${p.photo}" alt="Fotografia de ${esc(p.name)}" width="480" height="480" fetchpriority="high">
       <h1>${esc(p.name)}</h1>
       <p class="headline">${esc(p.headline)}</p>
       <p class="availability"><span class="led" aria-hidden="true"></span>${esc(p.availability)}</p>

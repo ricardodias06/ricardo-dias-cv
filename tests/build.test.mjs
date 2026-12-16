@@ -27,6 +27,11 @@ test('PDF do CV e imagem de partilha são publicados', () => {
   assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/og\.png">/);
 });
 
+test('foto no topo, com texto alternativo, e ficheiro publicado', () => {
+  assert.match(html, /<img[^>]+class="photo"[^>]+src="\/foto\.webp"[^>]+alt="Fotografia de Ricardo Santos Dias"/);
+  assert.ok(existsSync(fileURLToPath(new URL('../dist/foto.webp', import.meta.url))), 'falta dist/foto.webp');
+});
+
 test('texto sem travessões (—)', () => {
   const body = html.slice(html.indexOf('<body'));
   assert.ok(!body.includes('—'), 'encontrado — no corpo da página');

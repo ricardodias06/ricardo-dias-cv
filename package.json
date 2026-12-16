@@ -10,7 +10,8 @@
     "preview": "node scripts/serve.mjs",
     "test": "node build.mjs && node --test tests/build.test.mjs",
     "pdf": "node scripts/make-pdf.mjs",
-    "og": "node scripts/make-og.mjs"
+    "og": "node scripts/make-og.mjs",
+    "photo": "node scripts/make-photo.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

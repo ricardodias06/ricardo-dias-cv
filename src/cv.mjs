@@ -9,6 +9,7 @@ export const cv = {
     headline: 'Estudante de Informática na Universidade da Maia, com foco em redes e cibersegurança.',
     availability: 'À procura de estágio curricular (250 horas) a partir de fevereiro de 2027.',
     location: 'Leça do Balio, Matosinhos',
+    photo: '/foto.webp', // gerada com: npm run photo -- caminho/para/a-foto.jpg
   },
 
   // Ordem das secções na página e na topologia.
