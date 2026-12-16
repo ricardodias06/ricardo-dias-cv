@@ -34,19 +34,18 @@ function routerGlyph(cx, cy, s = 1) {
 }
 
 export function heroTopology(cv) {
-  const nodes = [
-    ...cv.sections.map((s) => ({ href: `#${s.id}`, target: s.id, label: s.label, status: 'up' })),
-    { href: cv.links.pdf, target: 'pdf', label: 'CV (PDF)', status: 'download', download: true },
-  ];
+  const nodes = cv.sections.map((s) => ({ href: `#${s.id}`, target: s.id, label: s.label }));
 
   const links = nodes
     .map((n, i) => {
       const p = spots[i];
-      const lx = r1.x + (p.x - r1.x) * 0.62;
-      const ly = r1.y + (p.y - r1.y) * 0.62;
+      const at = (k) => [(r1.x + (p.x - r1.x) * k).toFixed(1), (r1.y + (p.y - r1.y) * k).toFixed(1)];
+      const [lx, ly] = at(0.66);
+      const [tx, ty] = at(0.38);
       return `<g class="link" data-target="${n.target}">
         <line x1="${r1.x}" y1="${r1.y}" x2="${p.x}" y2="${p.y}"/>
-        <circle class="led" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3.6"/>
+        <circle class="led" cx="${lx}" cy="${ly}" r="3.4"/>
+        <text class="if" x="${tx}" y="${(+ty - 7).toFixed(1)}">g0/${i}</text>
       </g>`;
     })
     .join('');
@@ -55,27 +54,26 @@ export function heroTopology(cv) {
     .map((n, i) => {
       const p = spots[i];
       const w = 146;
-      const h = 50;
+      const h = 44;
       const x = p.x - w / 2;
       const y = p.y - h / 2;
-      return `<a class="node" href="${esc(n.href)}" data-target="${n.target}"${n.download ? ' download' : ''} aria-label="${esc(n.download ? 'Descarregar o CV em PDF' : `Ir para ${n.label}`)}">
+      return `<a class="node" href="${esc(n.href)}" data-target="${n.target}" aria-label="${esc(`Ir para ${n.label}`)}">
         <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>
-        <rect class="port" x="${x + 10}" y="${y + 12}" width="26" height="26" rx="6"/>
-        <path class="glyph" d="M${x + 16} ${y + 21}h14m-3.5-3.5 3.5 3.5-3.5 3.5M${x + 30} ${y + 29}h-14m3.5-3.5-3.5 3.5 3.5 3.5"/>
-        <text class="if" x="${x + 46}" y="${y + 20}">Gi0/${i + 1} · ${n.status}</text>
-        <text class="lbl" x="${x + 46}" y="${y + 38}">${esc(n.label)}</text>
+        <rect class="port" x="${x + 9}" y="${y + 9}" width="26" height="26" rx="6"/>
+        <path class="glyph" d="M${x + 15} ${y + 18}h14m-3.5-3.5 3.5 3.5-3.5 3.5M${x + 29} ${y + 26}h-14m3.5-3.5-3.5 3.5 3.5 3.5"/>
+        <text class="lbl" x="${x + 45}" y="${y + 27.5}">${esc(n.label)}</text>
       </a>`;
     })
     .join('');
 
-  return `<svg class="topology" viewBox="0 0 560 420" role="group" aria-label="Mapa do site em forma de topologia de rede: clica num nó para ir à secção">
+  return `<svg class="topology" viewBox="0 0 560 420" role="group" aria-label="Mapa da página em forma de topologia de rede">
     <g class="links">${links}</g>
     <circle class="packet" r="5.5" cx="${r1.x}" cy="${r1.y}"/>
     <g class="router" aria-hidden="true">
       <circle class="halo" cx="${r1.x}" cy="${r1.y}" r="52"/>
       <circle class="core" cx="${r1.x}" cy="${r1.y}" r="40"/>
       ${routerGlyph(r1.x, r1.y)}
-      <text class="rname" x="${r1.x}" y="${r1.y + 70}">R1 · ricardo-dias</text>
+      <text class="rname" x="${r1.x}" y="${r1.y + 70}">R1</text>
     </g>
     ${nodeEls}
   </svg>`;
@@ -108,9 +106,9 @@ export function gnsDiagram() {
     <circle class="core" cx="${core.x}" cy="${core.y}" r="22"/>
     ${routerGlyph(core.x, core.y, 0.55)}
     <text class="tag" x="${core.x + 32}" y="${core.y - 4}">router central</text>
-    <text class="tag dim" x="${core.x + 32}" y="${core.y + 10}">NAT/PAT · ACLs</text>
-    ${site(sites[0], 'Edifício A', `${sw(sites[0], 205)}<text class="mini" x="${sites[0]}" y="238">VLANs · STP</text>`)}
-    ${site(sites[1], 'Edifício B', `${sw(sites[1], 205)}<text class="mini" x="${sites[1]}" y="238">VLANs · LACP</text>`)}
+    <text class="tag dim" x="${core.x + 32}" y="${core.y + 10}">NAT/PAT, ACLs</text>
+    ${site(sites[0], 'Edifício A', `${sw(sites[0], 205)}<text class="mini" x="${sites[0]}" y="238">VLANs, STP</text>`)}
+    ${site(sites[1], 'Edifício B', `${sw(sites[1], 205)}<text class="mini" x="${sites[1]}" y="238">VLANs, LACP</text>`)}
     ${site(
       sites[2],
       'Datacenter',

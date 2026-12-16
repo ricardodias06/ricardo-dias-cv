@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const html = readFileSync(fileURLToPath(new URL('../dist/index.html', import.meta.url)), 'utf8');
 
 test('página tem todas as secções', () => {
-  for (const id of ['sobre', 'competencias', 'projetos', 'percurso', 'contacto']) {
+  for (const id of ['sobre', 'competencias', 'projetos', 'experiencia', 'formacao', 'contacto']) {
     assert.match(html, new RegExp(`id="${id}"`), `falta a secção #${id}`);
   }
 });
@@ -25,6 +25,11 @@ test('PDF do CV e imagem de partilha são publicados', () => {
     assert.ok(existsSync(fileURLToPath(new URL(`../dist/${f}`, import.meta.url))), `falta dist/${f}`);
   }
   assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/og\.png">/);
+});
+
+test('texto sem travessões (—)', () => {
+  const body = html.slice(html.indexOf('<body'));
+  assert.ok(!body.includes('—'), 'encontrado — no corpo da página');
 });
 
 test('links para LinkedIn e GitHub', () => {

@@ -17,11 +17,21 @@
     links.forEach((l) => l.classList.toggle('is-hot', l.dataset.target === active));
   };
 
+  // Depois de um clique, a secção escolhida fica marcada até a pessoa voltar a fazer scroll.
+  let pinned = false;
+  const pin = (t) => {
+    active = t;
+    pinned = true;
+    paint();
+  };
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown']) addEventListener(ev, () => (pinned = false), { passive: true });
+  navLinks.forEach((a) => a.addEventListener('click', () => setTimeout(() => pin(a.dataset.target))));
+
   // Secção ativa = a que atravessa a faixa a meio do ecrã.
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
-        if (!e.isIntersecting) continue;
+        if (!e.isIntersecting || pinned) continue;
         active = e.target.id === 'top' ? null : e.target.id;
         paint();
       }
@@ -35,7 +45,7 @@
   addEventListener(
     'scroll',
     () => {
-      if (last && innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && active !== last) {
+      if (!pinned && last && innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && active !== last) {
         active = last;
         paint();
       }
@@ -55,12 +65,11 @@
   const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
   // Envia um "pacote" ao longo de um link.
-  function send(target, { reverse = false, dur = 450, r = 5.5, done } = {}) {
-    const a = reverse ? endOf(target) : center;
-    const b = reverse ? center : endOf(target);
+  function send(target, { dur = 450, done } = {}) {
+    const a = center;
+    const b = endOf(target);
     const p = tpl.cloneNode();
-    p.setAttribute('r', r);
-    p.style.opacity = r < 5 ? 0.75 : 1;
+    p.style.opacity = 1;
     svg.insertBefore(p, router);
     const t0 = performance.now();
     const step = (now) => {
@@ -87,11 +96,9 @@
 
     node.addEventListener('click', (ev) => {
       const section = document.getElementById(t);
-      if (!section) {
-        if (!reduce) send(t); // nó do PDF: o download segue normalmente
-        return;
-      }
+      if (!section) return;
       ev.preventDefault();
+      setTimeout(() => pin(t));
       // Sem history.replaceState: no Chromium cancela o scroll suave a meio.
       const go = () => section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       if (reduce) return go();
@@ -105,14 +112,4 @@
       });
     });
   }
-
-  // Tráfego de fundo, só quando a topologia está visível.
-  if (reduce) return;
-  let visible = false;
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(svg);
-  setInterval(() => {
-    if (!visible || document.hidden) return;
-    const t = links[Math.floor(Math.random() * links.length)].dataset.target;
-    send(t, { reverse: Math.random() < 0.5, dur: 1100, r: 3.8 });
-  }, 1400);
 })();

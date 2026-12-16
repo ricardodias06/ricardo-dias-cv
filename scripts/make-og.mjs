@@ -8,21 +8,23 @@ import { withSite, rootDir } from './lib.mjs';
 const html = (base) => `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><base href="${base}">
 <link rel="stylesheet" href="styles.css">
 <style>
-  body { width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-columns: 1fr 520px; gap: 40px; align-items: center; padding: 0 64px; }
-  h1 { font-size: 76px; font-weight: 600; letter-spacing: -0.03em; margin: 14px 0 18px; }
-  .role { font-size: 25px; }
-  .status { font-size: 20px; margin-top: 28px; }
-  .cli { font-size: 20px; }
-  .map-card { width: 520px; }
-  .site { position: absolute; left: 64px; bottom: 34px; font: 500 18px var(--mono); color: var(--muted); }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-columns: 1fr 500px; gap: 48px; align-items: center; padding: 0 64px;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  h1 { font-size: 72px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; }
+  .headline { font-size: 26px; margin-top: 22px; }
+  .availability { font-size: 21px; margin-top: 22px; }
+  .hero-map { width: 500px; padding: 10px; }
+  .site { position: absolute; left: 64px; bottom: 36px; font-size: 18px; color: var(--muted); }
 </style></head><body>
   <div>
-    <p class="cli"><span class="prompt">R1#</span> show hostname</p>
     <h1>${esc(cv.person.name)}</h1>
-    <p class="role">${esc(cv.person.role)} · <strong>${esc(cv.person.focus)}</strong></p>
-    <p class="status"><span class="led-dot"></span>Disponível para estágio curricular · fev 2027</p>
+    <p class="headline">${esc(cv.person.headline)}</p>
+    <p class="availability"><span class="led"></span>Estágio curricular a partir de fevereiro de 2027</p>
   </div>
-  <div class="map-card">${heroTopology(cv)}</div>
+  <div class="hero-map">${heroTopology(cv)}</div>
   <p class="site">${esc(cv.site.replace('https://', ''))}</p>
 </body></html>`;
 

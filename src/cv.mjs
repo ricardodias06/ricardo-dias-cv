@@ -1,10 +1,4 @@
-// Todo o conteúdo do currículo vive aqui. Para atualizar o site, edita só este ficheiro.
-
-
-
-
-
-
+// Todo o conteúdo do site está aqui. Para atualizar, edita só este ficheiro.
 
 export const cv = {
   site: 'https://ricardo-dias.vercel.app',
@@ -12,154 +6,124 @@ export const cv = {
 
   person: {
     name: 'Ricardo Santos Dias',
-    role: 'Estudante de Informática',
-    focus: 'Redes e Cibersegurança',
-    school: 'Universidade da Maia — UMAIA',
-    availability: 'Disponível para estágio curricular · 250 h · a partir de fev 2027',
-    tagline:
-      'Planeamento, configuração e diagnóstico de redes Cisco: VLANs, OSPF, segurança de camada 2 e NAT, em laboratório e em GNS3.',
-    pitch:
-      'Procuro um estágio curricular de 250 horas a partir de fevereiro de 2027, na zona da Maia, Matosinhos e Porto, ou em regime híbrido ou remoto.',
+    headline: 'Estudante de Informática na Universidade da Maia, com foco em redes e cibersegurança.',
+    availability: 'À procura de estágio curricular (250 horas) a partir de fevereiro de 2027.',
+    location: 'Leça do Balio, Matosinhos',
   },
 
+  // Ordem das secções na página e na topologia.
   sections: [
-    { id: 'sobre', label: 'Sobre', cli: 'show about' },
-    { id: 'competencias', label: 'Competências', cli: 'show skills' },
-    { id: 'projetos', label: 'Projetos', cli: 'show projects' },
-    { id: 'percurso', label: 'Percurso', cli: 'traceroute carreira' },
-    { id: 'contacto', label: 'Contacto', cli: 'show cdp neighbors' },
+    { id: 'sobre', label: 'Sobre' },
+    { id: 'competencias', label: 'Competências' },
+    { id: 'projetos', label: 'Projetos' },
+    { id: 'experiencia', label: 'Experiência' },
+    { id: 'formacao', label: 'Formação' },
+    { id: 'contacto', label: 'Contacto' },
   ],
 
-  about:
-    'Estudante do 3.º ano da Licenciatura em Informática na Universidade da Maia (UMAIA), com foco em redes empresariais e infraestruturas de redes locais. Tenho prática em laboratório no planeamento, segmentação e diagnóstico de redes Cisco IOS: VLANs, switching, DHCP, OSPF e segurança de camada 2. Procuro um estágio curricular de 250 horas, a partir de fevereiro de 2027, para aplicar e consolidar esses conhecimentos na arquitetura, implementação e operação de redes empresariais ou industriais.',
+  about: [
+    'Estou no 3.º ano da licenciatura em Informática na Universidade da Maia e o meu foco são as redes. Nas cadeiras de Comunicação de Dados e Redes trabalho com equipamento Cisco em laboratório e no GNS3: VLANs, switching, routing com OSPF, DHCP e segurança de camada 2.',
+    'Procuro um estágio curricular de 250 horas, a partir de fevereiro de 2027, numa equipa que desenhe, implemente ou mantenha redes empresariais ou industriais. Desde outubro de 2025 trabalho em part-time, em paralelo com o curso.',
+  ],
 
   facts: [
-    { label: 'Localização', value: 'Leça do Balio, Matosinhos — fácil deslocação na Maia, Matosinhos e Porto' },
-    { label: 'Regime', value: 'Presencial, híbrido ou remoto · tempo inteiro ou parcial' },
-    { label: 'Idiomas', value: 'Português nativo · Inglês avançado, leitura fluente de documentação técnica' },
-    { label: 'Carta de condução', value: 'Categoria B' },
+    { label: 'Localização', value: 'Leça do Balio, Matosinhos. Desloco-me facilmente para a Maia, Matosinhos e Porto.' },
+    { label: 'Disponibilidade', value: 'A partir de fevereiro de 2027. Presencial, híbrido ou remoto.' },
+    { label: 'Línguas', value: 'Português (nativo) e inglês (avançado).' },
+    { label: 'Carta de condução', value: 'Categoria B.' },
   ],
 
-  skillGroups: [
+  skills: [
     {
-      id: 'switching',
-      title: 'Switching e LAN',
-      items: ['VLANs (802.1Q)', 'Trunks', 'VTP', 'DTP', 'Inter-VLAN (Router-on-a-Stick)', 'Switches L3 / SVIs', 'STP (PVST+, Rapid-PVST+)', 'EtherChannel (LACP, PAgP)'],
+      title: 'Switching',
+      items: ['VLANs e trunking (802.1Q)', 'VTP e DTP', 'inter-VLAN routing (router-on-a-stick e SVIs em switches L3)', 'STP (PVST+ e Rapid PVST+)', 'EtherChannel (LACP e PAgP)'],
     },
     {
-      id: 'routing',
       title: 'Routing e serviços IP',
-      items: ['IPv4 e IPv6', 'VLSM', 'Routing estático e flutuante', 'OSPFv2 single-area', 'RIPv2', 'DHCPv4 (pools e relay)', 'NAT / PAT'],
+      items: ['IPv4 e IPv6 com VLSM', 'rotas estáticas e flutuantes', 'OSPFv2 em área única', 'RIPv2', 'DHCPv4 (pools e relay)', 'NAT e PAT'],
     },
     {
-      id: 'seguranca',
-      title: 'Segurança de redes',
-      items: ['ACLs standard e extended', 'Port Security', 'DHCP Snooping', 'Dynamic ARP Inspection', 'IP Source Guard', 'BPDU Guard', 'Root Guard', 'Private VLAN', 'SSHv2'],
+      title: 'Segurança',
+      items: ['ACLs standard e extended', 'port security', 'DHCP snooping', 'dynamic ARP inspection', 'IP source guard', 'BPDU guard e root guard', 'private VLANs', 'SSHv2'],
     },
     {
-      id: 'ferramentas',
-      title: 'Ferramentas e sistemas',
-      items: ['Cisco IOS CLI', 'Cisco Packet Tracer', 'GNS3', 'Linux (Ubuntu)', 'Git e GitHub'],
+      title: 'Ferramentas',
+      items: ['Cisco IOS', 'Packet Tracer', 'GNS3', 'Linux (Ubuntu)', 'Git e GitHub'],
     },
     {
-      id: 'dev',
-      title: 'Desenvolvimento',
-      secondary: true,
-      items: ['Python', 'SQL / MySQL', 'Node.js', 'React', 'Docker', 'Kotlin', 'Jetpack Compose', 'Flutter', 'Supabase', 'Apache Spark', 'Internet das Coisas', 'Figma'],
+      title: 'Programação',
+      items: ['Python', 'SQL (MySQL)', 'Node.js', 'React', 'Docker', 'Kotlin', 'Flutter', 'Supabase', 'Apache Spark'],
     },
-  ],
-
-  softSkills: [
-    'Diagnóstico estruturado de problemas',
-    'Organização e rigor',
-    'Autonomia e facilidade de aprendizagem',
-    'Trabalho em equipa e pontualidade',
-    'Atendimento ao público',
   ],
 
   featuredProject: {
     name: 'Rede empresarial em GNS3',
-    context: 'Projeto de grupo (PBL) de Comunicação de Dados e Redes II e Segurança de Redes e Sistemas, com Rodrigo Esteves e Romeu Pinto',
-    desc: 'Desenhámos e configurámos no GNS3 a rede de uma empresa com dois edifícios e um datacenter, ligados por um router central com saída para a Internet, usando routers e switches Cisco e servidores Ubuntu.',
-    items: [
-      'Endereçamento com VLSM',
-      'VLANs e trunking',
-      'Inter-VLAN routing (Router-on-a-Stick e legacy)',
-      'Rotas estáticas flutuantes para redundância',
-      'DHCP centralizado',
-      'STP e EtherChannel (LACP)',
-      'ACLs por segmento',
-      'Port Security, BPDU Guard e Root Guard',
-      'NAT / PAT para saída à Internet',
-      'Private VLAN no datacenter',
-      'Servidores HTTP e FTP',
+    meta: 'Projeto de grupo de Comunicação de Dados e Redes II e Segurança de Redes e Sistemas, com Rodrigo Esteves e Romeu Pinto.',
+    desc: [
+      'Desenhámos a rede de uma empresa com dois edifícios e um datacenter, ligados a um router central com saída para a Internet, e configurámo-la no GNS3 com routers e switches Cisco e servidores Ubuntu (HTTP e FTP).',
+      'Endereçamento com VLSM, VLANs e trunking, inter-VLAN routing (router-on-a-stick e legacy), rotas estáticas flutuantes para redundância, DHCP centralizado, STP e EtherChannel com LACP. Na parte de segurança: ACLs por segmento, port security, BPDU guard e root guard, NAT/PAT e private VLANs no datacenter.',
     ],
     url: 'https://drive.google.com/drive/folders/1-oFBfrMcjdTDA7Zc7M9sFbXbjTK287Zk',
-    urlLabel: 'Ver relatório e projeto GNS3',
+    urlLabel: 'Relatório e ficheiros do projeto',
   },
 
   projects: [
     {
-      name: 'Laboratórios de routing dinâmico e segurança de camada 2',
-      context: 'Cisco IOS · laboratórios da licenciatura',
-      desc: 'Configuração e troubleshooting de redes com OSPFv2 single-area (cálculo de custos, eleição DR/BDR e interfaces passivas), NAT/PAT para acesso externo e políticas de segurança com ACLs, Port Security, DHCP Snooping e DAI.',
-      tags: ['OSPFv2', 'NAT / PAT', 'ACLs', 'DHCP Snooping', 'DAI'],
+      name: 'Laboratórios de routing e segurança de camada 2',
+      meta: 'Cisco IOS, aulas práticas',
+      desc: 'Configuração e troubleshooting de OSPFv2 (custos, eleição de DR/BDR e interfaces passivas), NAT/PAT e políticas de acesso com ACLs, port security, DHCP snooping e DAI.',
     },
-  ],
-
-  devProjects: [
     {
-      name: 'Locky — API REST com autenticação',
-      context: 'Desenvolvimento Web II',
-      desc: 'API REST em Node.js com vários níveis de autenticação (Basic Auth, MySQL com Sequelize, API Key e OAuth2 com GitHub), em Docker, e um frontend em React que a consome.',
-      tags: ['Node.js', 'React', 'MySQL', 'Docker'],
+      name: 'Locky',
+      meta: 'Desenvolvimento Web II',
+      desc: 'API REST em Node.js com quatro formas de autenticação (Basic Auth, utilizadores em MySQL com Sequelize, API key e OAuth2 com o GitHub), em Docker, e um frontend em React que a usa.',
     },
     {
       name: 'Saúde Prime++',
-      context: 'Projeto de grupo',
-      desc: 'App de gestão clínica com áreas para pacientes, médicos, receção e administração. Passei o design do Figma para Flutter na primeira versão e criei componentes reutilizáveis.',
-      tags: ['Flutter', 'Supabase', 'Figma'],
+      meta: 'Projeto de grupo',
+      desc: 'App de gestão clínica para pacientes, médicos, receção e administração, em Flutter e Supabase. Na primeira versão passei o design do Figma para Flutter e fiz alguns componentes reutilizáveis.',
     },
     {
-      name: 'Análise de dados dos táxis de Nova Iorque',
-      context: 'Sistemas Inteligentes e Data Mining e Big Data',
-      desc: 'Análise exploratória do dataset NYC Yellow Taxi e modelo Naive Bayes em Python, em grupo.',
-      tags: ['Python', 'Apache Spark'],
+      name: 'Táxis de Nova Iorque',
+      meta: 'Sistemas Inteligentes e Data Mining e Big Data',
+      desc: 'Análise exploratória do dataset NYC Yellow Taxi e um modelo Naive Bayes, em Python e Apache Spark.',
     },
     {
       name: 'Cesto',
-      context: 'Computação Móvel',
-      desc: 'App Android de lista de compras partilhada.',
-      tags: ['Kotlin'],
+      meta: 'Computação Móvel',
+      desc: 'App Android de listas de compras partilhadas, em Kotlin.',
       url: 'https://github.com/ricardodias06/Cesto',
-      urlLabel: 'Código no GitHub',
+      urlLabel: 'Código',
     },
   ],
 
-  path: [
-    { when: '2021 – 2024', title: 'Ensino Secundário — Ciências e Tecnologias', org: 'Escola Secundária Augusto Gomes, Matosinhos', kind: 'edu' },
+  experience: [
     {
-      when: '2024 – 2027',
-      title: 'Licenciatura em Informática (3.º ano)',
-      org: 'Universidade da Maia — UMAIA',
-      desc: 'Foco em redes, com as cadeiras de Comunicação de Dados e Redes I a IV. Conclusão prevista em 2027.',
-      kind: 'edu',
+      when: 'out. 2025 – hoje',
+      title: 'Operador de loja (part-time)',
+      org: 'Continente Bom Dia, Matosinhos',
+      desc: 'Atendimento ao público, apoio na loja e organização das tarefas do dia a dia, em horário por escalas.',
     },
     {
-      when: 'mai 2025 – presente',
+      when: 'mai. 2025 – hoje',
       title: 'Voluntário',
       org: 'Banco Alimentar Contra a Fome do Porto',
-      desc: 'Participo nas campanhas de recolha de alimentos num supermercado: entrego os sacos aos clientes, explico a campanha e incentivo as pessoas a doar.',
-      kind: 'vol',
+      desc: 'Campanhas de recolha de alimentos em supermercados: entrego os sacos, explico a campanha e incentivo as pessoas a contribuir.',
+    },
+  ],
+
+  education: [
+    {
+      when: '2024 – 2027',
+      title: 'Licenciatura em Informática',
+      org: 'Universidade da Maia (UMAIA)',
+      desc: 'Atualmente no 3.º ano. Foco em redes, com as cadeiras de Comunicação de Dados e Redes I a IV.',
     },
     {
-      when: 'out 2025 – presente',
-      title: 'Operador de Loja (part-time)',
-      org: 'Continente Bom Dia, Matosinhos',
-      desc: 'Atendimento ao público, apoio na loja e organização das tarefas do dia a dia, com horário por escalas, em paralelo com o curso.',
-      kind: 'work',
+      when: '2021 – 2024',
+      title: 'Ensino secundário, Ciências e Tecnologias',
+      org: 'Escola Secundária Augusto Gomes, Matosinhos',
     },
-    { when: 'fev 2027', title: 'Estágio curricular (250 h)', org: 'Próximo salto: a vossa empresa?', kind: 'next' },
   ],
 
   links: {
@@ -169,5 +133,3 @@ export const cv = {
     pdf: '/ricardo-dias-cv.pdf',
   },
 };
-
-
