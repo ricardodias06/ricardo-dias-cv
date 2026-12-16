@@ -5,10 +5,10 @@ const r1 = { x: 280, y: 210 };
 const spots = [
   { x: 110, y: 62 },
   { x: 450, y: 62 },
-  { x: 488, y: 210 },
+  { x: 484, y: 210 },
   { x: 450, y: 358 },
   { x: 110, y: 358 },
-  { x: 72, y: 210 },
+  { x: 76, y: 210 },
 ];
 
 // Seta com ponta, usada no ícone de router (vista de cima, estilo Cisco).
@@ -54,7 +54,7 @@ export function heroTopology(cv) {
   const nodeEls = nodes
     .map((n, i) => {
       const p = spots[i];
-      const w = 138;
+      const w = 146;
       const h = 50;
       const x = p.x - w / 2;
       const y = p.y - h / 2;

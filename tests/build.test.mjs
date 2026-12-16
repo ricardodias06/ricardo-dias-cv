@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const html = readFileSync(fileURLToPath(new URL('../dist/index.html', import.meta.url)), 'utf8');
@@ -18,6 +18,13 @@ test('página mostra o nome', () => {
 test('telemóvel não aparece no HTML', () => {
   assert.ok(!html.includes('939'), 'contém 939');
   assert.ok(!html.includes('+351'), 'contém +351');
+});
+
+test('PDF do CV e imagem de partilha são publicados', () => {
+  for (const f of ['ricardo-dias-cv.pdf', 'og.png', 'favicon.svg']) {
+    assert.ok(existsSync(fileURLToPath(new URL(`../dist/${f}`, import.meta.url))), `falta dist/${f}`);
+  }
+  assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/og\.png">/);
 });
 
 test('links para LinkedIn e GitHub', () => {
