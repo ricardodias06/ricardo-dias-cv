@@ -1,7 +1,7 @@
 // Todo o conteúdo do site está aqui. Para atualizar, edita só este ficheiro.
 
 export const cv = {
-  site: 'https://ricardo-dias.vercel.app',
+  site: 'https://ricardo-santos-dias.vercel.app',
   updated: 'dezembro de 2026',
 
   person: {
