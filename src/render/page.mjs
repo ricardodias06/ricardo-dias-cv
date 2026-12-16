@@ -6,7 +6,9 @@ import { heroTopology, gnsDiagram } from './topology.mjs';
 const skillTag = { switching: 'L2', routing: 'L3', seguranca: 'SEC', ferramentas: 'OPS', dev: 'DEV' };
 const hopKind = { edu: 'Formação', work: 'Experiência', vol: 'Voluntariado', next: 'Próximo salto' };
 
-const secHead = (s, intro = '') => `
+const handle = (url) => host(url).split('/').pop();
+
+const secHead =(s, intro = '') => `
   <header class="sec-head">
     <p class="cli" aria-hidden="true"><span class="prompt">R1#</span> ${esc(s.cli)}</p>
     <h2>${esc(s.label)}</h2>
@@ -187,8 +189,8 @@ function path(cv, s) {
 function contact(cv, s) {
   const rows = [
     { id: cv.links.email, href: `mailto:${cv.links.email}`, ifc: 'Gi0/1', plat: 'Email', icon: icons.mail, external: false },
-    { id: host(cv.links.linkedin), href: cv.links.linkedin, ifc: 'Gi0/2', plat: 'LinkedIn', icon: icons.linkedin, external: true },
-    { id: host(cv.links.github), href: cv.links.github, ifc: 'Gi0/3', plat: 'GitHub', icon: icons.github, external: true },
+    { id: handle(cv.links.linkedin), href: cv.links.linkedin, ifc: 'Gi0/2', plat: 'LinkedIn', icon: icons.linkedin, external: true },
+    { id: handle(cv.links.github), href: cv.links.github, ifc: 'Gi0/3', plat: 'GitHub', icon: icons.github, external: true },
   ];
   const row = (r) => {
     const inner = `<span class="nb-id">${r.icon}<span>${esc(r.id)}</span></span><span class="nb-if">${r.ifc}</span><span class="nb-plat">${r.plat}</span>`;
